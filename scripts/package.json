@@ -1,0 +1,13 @@
+{
+  "name": "portifolio-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Gera os cards de projetos do portfólio a partir do projetos.json e tira os prints dos sites",
+  "scripts": {
+    "cards": "node gerar-projetos.mjs",
+    "prints": "node tirar-prints.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

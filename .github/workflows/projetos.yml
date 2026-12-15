@@ -1,0 +1,69 @@
+# Atualiza a seção de projetos do portfólio a partir do projetos.json.
+#
+# - Editou o projetos.json e fez push na main: roda sozinho, refaz os cards e
+#   tira print só dos projetos novos (que ainda não têm imagem).
+# - Quer só atualizar os prints: aba Actions → "Atualizar projetos" →
+#   "Run workflow". Deixe o campo vazio para todos ou informe os ids.
+name: Atualizar projetos
+
+on:
+  push:
+    branches: [main]
+    paths: [projetos.json]
+  workflow_dispatch:
+    inputs:
+      projetos:
+        description: "Ids dos projetos para tirar print de novo, separados por espaço (vazio = todos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-projetos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Instalar Playwright
+        working-directory: scripts
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Tirar prints
+        env:
+          PROJETOS: ${{ inputs.projetos }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/tirar-prints.mjs $PROJETOS
+          else
+            node scripts/tirar-prints.mjs --faltando
+          fi
+
+      - name: Gerar cards
+        run: node scripts/gerar-projetos.mjs
+
+      - name: Salvar no repositório
+        run: |
+          git add index.html imgs/projetos
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza projetos do portfólio"
+          git pull --rebase
+          git push

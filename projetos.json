@@ -1,0 +1,37 @@
+[
+  {
+    "id": "lzdev",
+    "nome": "LZdev",
+    "tipo": "Minha empresa",
+    "descricao": "Site da LZdev, empresa que fundei com o [EnzinxDev (destypc)](https://github.com/destypc) para criar landing pages, sites institucionais e sistemas web sob medida, com escopo fechado antes de começar e atendimento direto com quem escreve o código.",
+    "tags": ["React", "Tailwind CSS", "JavaScript"],
+    "site": "https://lzdev.com.br",
+    "repositorio": "https://github.com/LZdevelopers/LZdev-Website"
+  },
+  {
+    "id": "fileosophy",
+    "nome": "Fileosophy",
+    "tipo": "Projeto colaborativo · LZdev",
+    "descricao": "Tudo o que você faz com arquivos, num só lugar: 71 ferramentas para converter, comprimir, cortar, juntar e editar vídeo, áudio, imagem, PDF, documentos e compactados. Quase tudo roda no navegador com WebAssembly, então os arquivos não saem do seu aparelho. Gratuito, sem anúncios e sem cadastro. Feito em dupla com [EnzinxDev (destypc)](https://github.com/destypc).",
+    "tags": ["React", "Vite", "WebAssembly", "ffmpeg"],
+    "site": "https://fileosophy.lzdev.com.br",
+    "repositorio": "https://github.com/LZdevelopers/Fileosophy"
+  },
+  {
+    "id": "global-time",
+    "nome": "GlobalTime",
+    "tipo": "Projeto colaborativo · LZdev",
+    "descricao": "Hora certa sincronizada com o servidor e ferramentas de tempo num site só, em 14 idiomas: relógio mundial, conversor de fusos, cronômetro, Pomodoro, calendário com feriados de mais de 35 países, clima e mais. Gratuito, sem rastreadores e funciona offline. Feito em dupla com [EnzinxDev (destypc)](https://github.com/destypc).",
+    "tags": ["HTML", "CSS", "JavaScript", "Node.js", "Redis"],
+    "site": "https://global-time.lzdev.com.br",
+    "repositorio": "https://github.com/LZdevelopers/Global-Time"
+  },
+  {
+    "id": "tio-preto-barbearia",
+    "nome": "Tio Preto Barbearia",
+    "tipo": "Full-stack",
+    "descricao": "Sistema web full-stack para a gestão de uma barbearia real: agendamentos, loja de produtos e painel administrativo.",
+    "tags": ["HTML", "CSS", "PHP", "JavaScript", "MySQL"],
+    "repositorio": "https://github.com/luizeh/TioPretoBarbearia-Website"
+  }
+]

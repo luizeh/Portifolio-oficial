@@ -4,7 +4,7 @@
     "nome": "LZdev",
     "tipo": "Minha empresa",
     "descricao": "Site da LZdev, empresa que fundei com o [EnzinxDev (destypc)](https://github.com/destypc) para criar landing pages, sites institucionais e sistemas web sob medida, com escopo fechado antes de começar e atendimento direto com quem escreve o código.",
-    "tags": ["React", "Tailwind CSS", "JavaScript"],
+    "tags": ["React", "JavaScript"],
     "site": "https://lzdev.com.br",
     "repositorio": "https://github.com/LZdevelopers/LZdev-Website"
   },

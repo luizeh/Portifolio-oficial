@@ -1274,6 +1274,12 @@ img {
   gap: 1.25rem;
 }
 
+.projeto-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .tags {
   list-style: none;
   display: flex;
